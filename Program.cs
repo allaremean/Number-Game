@@ -164,7 +164,6 @@ class Program
             Console.WriteLine($"  Total Games Played: {profile.TotalGamesPlayed}");
             Console.WriteLine($"  Total Wins: {profile.TotalWins}");
             Console.WriteLine($"  Best Score: {profile.BestScore}");
-            Console.WriteLine($"  Avg Score: {profile.AverageScore:F1}");
             Console.WriteLine($"  Active Since: {profile.FirstSeen.ToShortDateString()}");
 
             
@@ -241,9 +240,9 @@ class Program
         var bestGame = allTimeUserHistory.OrderByDescending(g => g.PlayerResults[name].FinalScore).First();
         int bestScore = bestGame.PlayerResults[name].FinalScore;
 
-        Console.WriteLine($"Your ALL-TIME Personal Best Score: {bestScore}");
-        Console.Write("\nWould you like to view your ALL-TIME Personal Best round details? (Y/N): ");
-        if (Console.ReadLine()?.ToUpper() == "Y")
+        Console.WriteLine($"Your all-time personal best score is {bestScore}");
+        Console.Write("\nInput 'Yes' if you want to view the details of your all-time personal best score: ");
+        if (Console.ReadLine()?.ToUpper() == "YES")
         {
             Console.WriteLine($"\nGame Played On: {bestGame.Timestamp}");
             Console.Write("Winning Numbers: ");
@@ -257,6 +256,8 @@ class Program
                 Console.WriteLine($"Attempt {i + 1}: {string.Join(" ", result.Guesses[i])}");
             }
         }
+        else "That was not a Yes, clearly you don't want it so never mind then.".Print(ConsoleColor.Red);
+        
 
         Console.WriteLine("\nPress Enter to return to Main Menu...");
         Console.ReadLine();
@@ -316,7 +317,7 @@ class Program
                 {
                     Name = "Easy",
                     Attempts = 5,
-                    AllowDuplicates = false,
+                    AllowDuplicates = true,
                     Rollup = false,
                     GuessCount = 4,
                     RangeDescription = "numbers between 1 and 50",
@@ -392,7 +393,7 @@ class Program
                 }
 
                 
-                if (HasDuplicate(guesses, guesses[i], i))
+                if (!mode.AllowDuplicates && HasDuplicate(guesses, guesses[i], i))
                 {
                     $"'{guesses[i]}' appears more than once in your current guess.".Print(ConsoleColor.Red);
                     valid = false;
@@ -422,7 +423,7 @@ class Program
             {
                 value = mode.ValidPool[Random.Next(mode.ValidPool.Count)];
             }
-            while (HasDuplicate(result, value, i));
+            while (!mode.AllowDuplicates && HasDuplicate(result, value, i));
 
             result[i] = value;
         }

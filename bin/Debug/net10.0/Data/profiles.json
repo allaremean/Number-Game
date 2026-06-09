@@ -1,0 +1,42 @@
+{
+  "alameen": {
+    "NormalizedName": "alameen",
+    "TotalGamesPlayed": 4,
+    "TotalWins": 1,
+    "BestScore": 3,
+    "TotalScoreAllTime": 8,
+    "AverageScore": 2,
+    "FirstSeen": "2026-06-08T20:40:30.7757432+01:00",
+    "LastSeen": "2026-06-09T06:27:05.3855914+01:00"
+  },
+  "adebola": {
+    "NormalizedName": "adebola",
+    "TotalGamesPlayed": 1,
+    "TotalWins": 1,
+    "BestScore": 0,
+    "TotalScoreAllTime": 0,
+    "AverageScore": 0,
+    "FirstSeen": "2026-06-09T06:26:17.9901091+01:00",
+    "LastSeen": "2026-06-09T06:27:05.3400599+01:00"
+  },
+  "king": {
+    "NormalizedName": "king",
+    "TotalGamesPlayed": 1,
+    "TotalWins": 1,
+    "BestScore": 2,
+    "TotalScoreAllTime": 2,
+    "AverageScore": 2,
+    "FirstSeen": "2026-06-09T10:29:35.30618+01:00",
+    "LastSeen": "2026-06-09T10:42:45.4367081+01:00"
+  },
+  "queen": {
+    "NormalizedName": "queen",
+    "TotalGamesPlayed": 1,
+    "TotalWins": 0,
+    "BestScore": 1,
+    "TotalScoreAllTime": 1,
+    "AverageScore": 1,
+    "FirstSeen": "2026-06-09T10:29:36.9307272+01:00",
+    "LastSeen": "2026-06-09T10:42:47.3188042+01:00"
+  }
+}
