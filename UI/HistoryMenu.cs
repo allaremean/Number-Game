@@ -67,9 +67,9 @@ namespace NumberGame.UI
             var bestGame = allTimeUserHistory.OrderByDescending(g => g.PlayerResults[name].FinalScore).First();
             int bestScore = bestGame.PlayerResults[name].FinalScore;
 
-            Console.WriteLine($"Your ALL-TIME Personal Best Score: {bestScore}");
-            Console.Write("\nWould you like to view your ALL-TIME Personal Best round details? (Y/N): ");
-            if (Console.ReadLine()?.ToUpper() == "Y")
+            Console.WriteLine($"Your all-time personal best score is: {bestScore}");
+            Console.Write("\nInput 'Yes' if you want to view the details of your all time personal best score: ");
+            if (Console.ReadLine()?.ToUpper() == "YES")
             {
                 Console.WriteLine($"\nGame Played On: {bestGame.Timestamp}");
                 Console.Write("Winning Numbers: ");
@@ -83,6 +83,7 @@ namespace NumberGame.UI
                     Console.WriteLine($"Attempt {i + 1}: {string.Join(" ", result.Guesses[i])}");
                 }
             }
+            else "That was not a Yes, clearly you don't want it so never mind then.".Print(ConsoleColor.Red);
 
             Console.WriteLine("\nPress Enter to return to Main Menu...");
             Console.ReadLine();

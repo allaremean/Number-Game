@@ -135,7 +135,6 @@ namespace NumberGame.Core
                 Console.WriteLine($"  Total Games Played: {profile.TotalGamesPlayed}");
                 Console.WriteLine($"  Total Wins: {profile.TotalWins}");
                 Console.WriteLine($"  Best Score: {profile.BestScore}");
-                Console.WriteLine($"  Avg Score: {profile.AverageScore:F1}");
                 Console.WriteLine($"  Active Since: {profile.FirstSeen.ToShortDateString()}");
 
                 
@@ -218,7 +217,7 @@ namespace NumberGame.Core
                     }
 
                     
-                    if (HasDuplicate(guesses, guesses[i], i))
+                    if (!mode.AllowDuplicates && HasDuplicate(guesses, guesses[i], i))
                     {
                         $"'{guesses[i]}' appears more than once in your current guess.".Print(ConsoleColor.Red);
                         valid = false;
@@ -248,7 +247,7 @@ namespace NumberGame.Core
                 {
                     value = mode.ValidPool[Random.Next(mode.ValidPool.Count)];
                 }
-                while (HasDuplicate(result, value, i));
+                while (!mode.AllowDuplicates && HasDuplicate(result, value, i));
 
                 result[i] = value;
             }

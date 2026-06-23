@@ -63,7 +63,7 @@ namespace NumberGame.UI
                     {
                         Name = "Easy",
                         Attempts = 5,
-                        AllowDuplicates = false,
+                        AllowDuplicates = true,
                         Rollup = false,
                         GuessCount = 4,
                         RangeDescription = "numbers between 1 and 50",

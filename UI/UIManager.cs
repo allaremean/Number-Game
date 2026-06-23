@@ -53,7 +53,7 @@ namespace NumberGame.UI
                 Console.WriteLine(
                     $"| {i + 1,-4} | {player.Name,-15} | {player.CorrectlyFound.Count,-7} | {mode.MaxPossibleScore,-6} | {player.PercentageScore,-6:F1}% | {status,-11} |");
 
-                // Attempt breakdown
+                
                 for (int a = 0; a < player.GuessHistory.Count; a++)
                 {
                     string[] attempt = player.GuessHistory[a];
